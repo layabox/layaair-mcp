@@ -17,7 +17,7 @@ For script fallback, locate `scripts/layaair-api.cjs` relative to this `SKILL.md
 node "<skill-dir>/scripts/layaair-api.cjs" <command> [value] [options]
 ```
 
-API declarations under `data/engine/version/<version>/` are build-time inputs and are not part of the published runtime Skill. Runtime queries use the verified SQLite cache at `layaair-api-knowledge/layaair-api.sqlite`; the SQLite cache is downloaded separately and is not part of the imported Skill.
+API declarations under `data/engine/version/<version>/` are build-time inputs and are not part of the published runtime Skill. Runtime queries use the verified SQLite cache at `layaair-api-knowledge/layaair-api.sqlite`; the SQLite cache is downloaded separately and is not part of the imported Skill. A successful update or cache check retains that one active database and removes legacy artifact copies and abandoned downloads. Concurrent downloads keep their temporary directories until they finish.
 
 LayaAir Agent, the LayaAir MCP plugin, and this Skill share a per-user cache independent of the IDE. The default root is `~/Library/Application Support/LayaAir` on macOS, `%LOCALAPPDATA%\LayaAir` on Windows, and `${XDG_DATA_HOME:-~/.local/share}/LayaAir` on Linux. The same path is used when the IDE is closed or absent. For an isolated run, use `--cache-root <path>` or set `LAYA_API_KNOWLEDGE_CACHE_ROOT` for all participating processes. The private generator uses the project-local `library` directory by default.
 
